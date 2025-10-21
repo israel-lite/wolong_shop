@@ -1,0 +1,30 @@
+openapi: 3.0.0
+info:
+  title: Wolong Shop API 🐉
+  version: 1.0.0
+  description: Simple Shop Management API built with Express
+servers:
+  - url: http://localhost:3000
+paths:
+  /shop:
+    post:
+      summary: Create a new shop item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Rice Bag
+      responses:
+        "201":
+          description: Shop item created
+  /shops:
+    get:
+      summary: Get all shop items
+      responses:
+        "200":
+          description: List of all shop items
